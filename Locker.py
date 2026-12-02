@@ -60,3 +60,4 @@ class Locker:
             self.__closed=False
             self.__wrong=0
             print("Open.")
+box=Locker("A12", 4410)
