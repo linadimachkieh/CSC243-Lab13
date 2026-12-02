@@ -60,6 +60,8 @@ class Locker:
             self.__closed=False
             self.__wrong=0
             print("Open.")
+
+
 box=Locker("A12", 4410)
 print(box)                         #this is for part a
 print(box.is_closed())
@@ -68,3 +70,26 @@ print(box.is_stuck())
 box.close()
 box.set_pin(1000)
 print(box)
+
+
+box.open(1111)            #part b
+print(box.get_wrong())
+box.open(2222)
+print(box.get_wrong())
+box.open(4410)
+print(box)
+print(box.get_wrong())
+print(box.is_closed())
+box.set_pin(5500)
+box.open(5500)
+box.close()
+print(box)
+box.open(4410)
+box.open(1234)
+box.open(9999)
+print(box.is_stuck())
+print(box)
+box.open(5500)
+box.close()
+box.set_pin(1)
+
