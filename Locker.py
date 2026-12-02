@@ -45,3 +45,18 @@ class Locker:
             status="open"
 
         return "Locker "+self.name+": " +status
+        
+    def open(self,pin):
+        if self.stuck():
+            print("Locker stuck.")
+        elif not self.__closed:
+            print("Already open.")
+        elif int(pin) !=self.__pin:
+            self.__wrong+=1
+            print("Wrong pin.")
+            if self.stuck():
+                print("Locker stuck.")
+        else:
+            self.__closed=False
+            self.__wrong=0
+            print("Open.")
